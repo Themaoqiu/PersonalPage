@@ -47,6 +47,8 @@ const linkIconMap: Record<string, { type: 'simple' | 'builtin'; icon: string; co
   model: { type: 'simple', icon: 'huggingface', color: '#FFD21E' },
   huggingface: { type: 'simple', icon: 'huggingface', color: '#FFD21E' },
   hf: { type: 'simple', icon: 'huggingface', color: '#FFD21E' },
+  hfpaper: { type: 'simple', icon: 'huggingface', color: '#FFD21E' },
+  data: { type: 'simple', icon: 'huggingface', color: '#FFD21E' },
   website: { type: 'builtin', icon: 'earth' },
   site: { type: 'builtin', icon: 'earth' },
   dataset: { type: 'simple', icon: 'huggingface', color: '#FFD21E' },
@@ -135,7 +137,7 @@ const symbolMutedClass = "text-muted-foreground/80 dark:text-slate-400/80";
 
     <div class='mb-3 flex items-center flex-wrap gap-x-2 text-sm'>
       <span class='font-medium text-foreground dark:text-slate-200'>{publication.venue}</span>
-      <span class='text-muted-foreground dark:text-slate-400'>•</span>
+      <span class='text-muted-foreground dark:text-slate-400'>{publication.type === 'technical-report' ? '·' : '•'}</span>
       <span class='text-muted-foreground dark:text-slate-400'>{publication.year}</span>
     </div>
 
